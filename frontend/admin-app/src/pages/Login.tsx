@@ -4,7 +4,7 @@ import { ArrowRightIcon, CloseIcon } from "../components/icons";
 import { useAuth } from "../auth/useAuth";
 
 // Split-screen sign-in: a brand panel on the left (wraps above the form on narrow screens), the
-// SSO action on the right. The only way in is CMC SSO (OAuth2 + PKCE), so there is no password form.
+// SSO action on the right. The only way in is the Login Portal (OAuth2 + PKCE), so there is no password form.
 export default function Login() {
   const { login, authError, clearAuthError, isAuthenticated, isLoading } = useAuth();
   const [busy, setBusy] = useState(false);
@@ -26,7 +26,7 @@ export default function Login() {
         <div className="cms-login-ring cms-login-ring-lg" aria-hidden />
         <div className="cms-login-ring cms-login-ring-sm" aria-hidden />
         <div className="cms-login-brandtop">
-          <img src="/logo.svg" alt="CMC Global" style={{ height: 28, filter: "brightness(0) invert(1)" }} />
+          <img src="/logo.svg" alt="Login Portal" style={{ height: 28, filter: "brightness(0) invert(1)" }} />
           <span className="cms-brand-pill">CMS ADMIN</span>
         </div>
         <div className="cms-login-pitch">
@@ -67,7 +67,7 @@ export default function Login() {
             </div>
           ) : (
             <button type="button" className="cms-login-sso" onClick={handleLogin}>
-              Continue with CMC SSO
+              Continue with Login Portal
               <ArrowRightIcon style={{ fontSize: 16 }} />
             </button>
           )}

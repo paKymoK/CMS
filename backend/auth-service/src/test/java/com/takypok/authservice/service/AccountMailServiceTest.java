@@ -89,7 +89,7 @@ class AccountMailServiceTest {
     verify(mail)
         .send(
             eq("ann@guest.test"),
-            eq("You have been invited to the CMS"),
+            eq("You have been invited to Login Portal"),
             text.capture(),
             html.capture());
     assertThat(text.getValue())

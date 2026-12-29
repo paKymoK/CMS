@@ -193,7 +193,7 @@ export default function AppShell() {
         aria-label="Main navigation"
       >
         <div className="cms-sider-head">
-          <img className="cms-brand-full" src="/logo.svg" alt="CMC Global" />
+          <img className="cms-brand-full" src="/logo.svg" alt="Login Portal" />
           <span className="cms-brand-pill">CMS</span>
           <span className="cms-brand-mark" aria-hidden>
             C

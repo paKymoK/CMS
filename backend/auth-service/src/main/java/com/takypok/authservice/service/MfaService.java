@@ -70,7 +70,7 @@ public class MfaService {
   private final StringRedisTemplate redis;
   private final AuditService audit;
 
-  @Value("${auth.mfa.issuer:CMC Global CMS}")
+  @Value("${auth.mfa.issuer:Login Portal}")
   private String issuer;
 
   private final SecureRandom random = new SecureRandom();

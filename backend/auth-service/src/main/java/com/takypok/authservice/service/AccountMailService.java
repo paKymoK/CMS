@@ -84,11 +84,11 @@ public class AccountMailService {
         null,
         null,
         AuditAction.INVITATION_SENT,
-        "You have been invited to the CMS",
+        "You have been invited to Login Portal",
         "mail/invitation",
         link,
         hours + " hours",
-        "You have been invited to the CMS. Set your password with this link, valid for "
+        "You have been invited to Login Portal. Set your password with this link, valid for "
             + hours
             + " hours:\n\n"
             + link
@@ -137,11 +137,11 @@ public class AccountMailService {
         null,
         null,
         null,
-        "Your CMS account has been created",
+        "Your Login Portal account has been created",
         "mail/created",
         adminAppUrl,
         null,
-        "An account has been created for you on the CMS. Your administrator will give you the "
+        "An account has been created for you on Login Portal. Your administrator will give you the "
             + "password, or you can choose your own with Forgot password on the sign-in page:\n\n"
             + adminAppUrl
             + "\n\nIf you were not expecting this, ignore this email.");
@@ -156,7 +156,7 @@ public class AccountMailService {
         actor,
         ip,
         AuditAction.PASSWORD_RESET_SENT,
-        "Reset your CMS password",
+        "Reset your Login Portal password",
         "mail/reset",
         link,
         minutes + " minutes",

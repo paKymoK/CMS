@@ -71,11 +71,11 @@ class TotpServiceTest {
 
   @Test
   void theQrLinkCarriesWhatAuthenticatorAppsNeed() {
-    String uri = totp.otpauthUri("CMC Global CMS", "ndtu24", RFC_SECRET);
+    String uri = totp.otpauthUri("Login Portal", "ndtu24", RFC_SECRET);
     assertThat(uri)
         .isEqualTo(
-            "otpauth://totp/CMC%20Global%20CMS:ndtu24?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ"
-                + "&issuer=CMC%20Global%20CMS&algorithm=SHA1&digits=6&period=30");
+            "otpauth://totp/Login%20Portal:ndtu24?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ"
+                + "&issuer=Login%20Portal&algorithm=SHA1&digits=6&period=30");
   }
 
   @Test

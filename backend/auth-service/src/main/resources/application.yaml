@@ -10,7 +10,7 @@ auth:
   # The address people reach this service at: the links in emails are built from it.
   public-url: ${AUTH_PUBLIC_URL:http://localhost:9000}
   mail:
-    from: ${AUTH_MAIL_FROM:CMS Accounts <no-reply@localhost>}
+    from: ${AUTH_MAIL_FROM:Login Portal <no-reply@localhost>}
     # How long an activation link and a password reset link stay valid.
     activation-ttl-hours: ${AUTH_ACTIVATION_TTL_HOURS:48}
     reset-ttl-minutes: ${AUTH_RESET_TTL_MINUTES:60}
@@ -23,7 +23,7 @@ auth:
   # is 32 random bytes, base64 (openssl rand -base64 32); losing or changing it makes every stored
   # secret unreadable, so those people would need an administrator's reset.
   mfa:
-    issuer: ${AUTH_MFA_ISSUER:CMC Global CMS}
+    issuer: ${AUTH_MFA_ISSUER:Login Portal}
     encryption-key: ${AUTH_MFA_ENCRYPTION_KEY:x7GbDgyNhdXWZjNWNlgs+sxpcck3SuNkb7T3q2ww6+w=}
   # Where the "Back to CMS" link of the Users screens points.
   admin-app-url: ${CMS_ADMIN_URL:http://localhost:5173}
