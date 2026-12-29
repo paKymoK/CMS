@@ -8,6 +8,7 @@ import { getServiceNav } from "@/lib/cms/services";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
+import { MediaFallback } from "@/components/layout/MediaFallback";
 import "../globals.css";
 import "../sections.css";
 import "../../../packages/content-renderer/src/about.css";
@@ -74,6 +75,7 @@ export default async function LocaleLayout(
           <main className="mx-auto w-full max-w-[1920px] flex-1">{props.children}</main>
           <SiteFooter footerNav={content.footerNav} footer={content.sections?.site_footer?.[0]} />
           <MobileBottomNav />
+          <MediaFallback />
         </NextIntlClientProvider>
       </body>
     </html>

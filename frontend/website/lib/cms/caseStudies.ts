@@ -5,7 +5,7 @@ import { cmsFetch } from "./cmsFetch";
 const CMS_BASE = process.env.NEXT_PUBLIC_CMS_API_BASE_URL!;
 
 /**
- * Same Host-header site resolution and no-static-fallback convention as posts.ts /
+ * Same Host-header site resolution and outage convention as posts.ts /
  * homeContent.ts — see posts.ts's getPost for why a failure returns null instead of throwing.
  */
 export async function getCaseStudy(slug: string): Promise<CaseStudyDetail | null> {
@@ -40,8 +40,8 @@ const EMPTY_PAGE: CaseStudyPage = {
 };
 
 /**
- * One page of the published Case Studies listing (server-side paging and filtering). Like posts,
- * there is no bundled fallback: a failure degrades to an empty page rather than stale content.
+ * One page of the published Case Studies listing (server-side paging and filtering). A failure with
+ * no saved copy (see fallback.ts), e.g. a text search during an outage, degrades to an empty page.
  */
 export async function getCaseStudyPage(params: {
   page?: number;

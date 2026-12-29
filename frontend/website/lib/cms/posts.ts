@@ -6,9 +6,8 @@ const CMS_BASE = process.env.NEXT_PUBLIC_CMS_API_BASE_URL!;
 
 /**
  * content-service resolves the site from this request's Host header (never a query param) —
- * same convention as homeContent.ts's getHomeContent. Unlike the homepage there's no bundled
- * static fallback for posts, so a failure here degrades to an empty list / notFound() rather
- * than stale content — this is a listing/detail page, not the always-must-render homepage.
+ * same convention as homeContent.ts's getHomeContent. During an outage cmsFetch serves the saved
+ * copy; a request that was never saved (e.g. a text search) degrades to an empty list / notFound().
  */
 export async function getPosts(params?: {
   tag?: string;

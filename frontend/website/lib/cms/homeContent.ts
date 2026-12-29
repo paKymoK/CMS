@@ -11,10 +11,9 @@ const CMS_BASE = process.env.NEXT_PUBLIC_CMS_API_BASE_URL!;
  * port — see NEXT_PUBLIC_CMS_API_BASE_URL's comment in .env.example.
  *
  * CMS being unreachable or erroring shouldn't take the whole homepage down for a visitor —
- * this is a public marketing page, not an authenticated app. Fall back to the bundled static
- * copy (content/home/en.ts, the pre-CMS content) instead of throwing; each section already
- * renders a Placeholder for any individual item missing an image, so the page degrades to
- * "real text, placeholder imagery" rather than a 500.
+ * this is a public marketing page, not an authenticated app. cmsFetch serves the saved copy
+ * (fallback.ts) during an outage; content/home/en.ts (text only) is the last resort for an
+ * unusable answer, so the page never becomes a 500.
  */
 export async function getHomeContent(): Promise<HomeContent> {
   try {
