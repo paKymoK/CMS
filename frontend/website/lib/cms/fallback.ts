@@ -6,7 +6,8 @@ import snapshot from "./fallback-snapshot.json";
  * applies. Refresh the copy with `pnpm --filter landing-page snapshot:cms`.
  */
 export function fallbackResponse(url: string): Response | null {
-  const { pathname, searchParams } = new URL(url);
+  // The base only matters when NEXT_PUBLIC_CMS_API_BASE_URL is unset and `url` is not absolute.
+  const { pathname, searchParams } = new URL(url, "http://cms.invalid");
   searchParams.sort();
   const endpoint = pathname.replace(/^.*?\/content-service/, "");
   const key = searchParams.size ? `${endpoint}?${searchParams}` : endpoint;

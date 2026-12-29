@@ -5,7 +5,7 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 // next/image may only load media from the gateway the website talks to, so derive the allowed
 // origin from the same URL (localhost:8080 in dev, the LAN/prod gateway elsewhere).
-const gatewayUrl = new URL(process.env.NEXT_PUBLIC_CMS_API_BASE_URL ?? "http://localhost:8080");
+const gatewayUrl = new URL(process.env.NEXT_PUBLIC_CMS_API_BASE_URL || "http://localhost:8080");
 
 const nextConfig: NextConfig = {
   // Workspace packages ship TypeScript source.

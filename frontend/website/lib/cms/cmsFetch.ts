@@ -21,7 +21,11 @@ export async function cmsFetch(url: string, init: RequestInit & { next?: { reval
   try {
     const res = await fetch(url, { ...init, signal: init.signal ?? AbortSignal.timeout(CMS_TIMEOUT_MS) });
     // Other 4xx are the CMS answering (e.g. an unpublished page) and must not be masked by the copy.
-    const unavailable = res.status >= 500 || res.status === 429; // 429: the gateway's rate limit
+    // The CMS always answers JSON: anything else is a tunnel or proxy saying it cannot reach it.
+    const unavailable =
+      res.status >= 500 ||
+      res.status === 429 || // the gateway's rate limit
+      !res.headers.get("content-type")?.includes("json");
     return unavailable ? (saved(url, res.status) ?? res) : res;
   } catch (err) {
     const copy = saved(url, err);
